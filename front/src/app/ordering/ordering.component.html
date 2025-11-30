@@ -1,0 +1,39 @@
+<div class="container-fluid">
+	<div class="container text-center py-5" style="max-width: 900px;">
+		<h1 class="display-3 mb-4 wow fadeInUp" data-wow-delay="0.1s">Заявки</h1>
+	</div>
+</div>
+
+<div class="container-fluid">
+	<div class="container">
+
+		<div class="row">
+			@for (i of orderings; track i.id) {
+				<div class="col-3 mb-3 wow fadeInUp">
+					<div class="card card-body border-0 shadow">
+						<div class="d-flex align-items-center justify-content-center">
+							<a appNavigate [navigateURL]="'toy'" [queryParams]="{id:i.toyId}" role="button" class="mb-2">
+								<img [src]="i.toyImg" alt="img" class="rounded shadow"
+									 style="max-height: 200px;max-width: 100%">
+							</a>
+						</div>
+						<p class="fs-5 mb-1 text-center">{{ i.toyName }}</p>
+						<p class="fs-5 m-0">{{ 'Статус: ' + i.statusName }}</p>
+						<p class="fs-5 m-0">{{ 'Цена: ' + i.price }}</p>
+						<p *ngIf="i.discount" class="fs-5 m-0">Работает 5% скидка</p>
+						<p class="fs-5 m-0">{{ 'Адрес: ' + i.address }}</p>
+						<p class="fs-5 m-0">{{ 'Контакты: ' + i.contact }}</p>
+						<p class="fs-5 m-0">{{ 'Дата: ' + i.date }}</p>
+
+						<a *ngIf="role === 'USER' && i.status === 'WAITING'" (click)="reject(i.id)" class="btn btn-danger mt-2 w-100">Отказаться</a>
+						<a *ngIf="role === 'MANAGER' && i.status === 'WAITING'" (click)="confirmed(i.id)" class="btn btn-success mt-2 w-100">Подтвердить</a>
+						<a *ngIf="role === 'MANAGER' && i.status === 'CONFIRMED'" (click)="delivered(i.id)" class="btn btn-success mt-2 w-100">Доставить</a>
+						<a *ngIf="role === 'USER' && i.status === 'DELIVERED'" (click)="done(i.id)" class="btn btn-success mt-2 w-100">Подтвердить</a>
+
+					</div>
+				</div>
+			}
+		</div>
+
+	</div>
+</div>

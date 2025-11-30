@@ -1,0 +1,35 @@
+<div class="container-fluid">
+	<div class="container text-center py-5" style="max-width: 900px;">
+		<h1 class="display-3 mb-4 wow fadeInUp" data-wow-delay="0.1s">Добавить</h1>
+	</div>
+</div>
+
+<div class="container-fluid">
+	<div class="container">
+
+		<div class="row d-flex justify-content-center mb-5 wow fadeInUp">
+			<div class="col-auto"><a appNavigate [navigateURL]="'toys'" class="btn btn-secondary">Назад</a></div>
+		</div>
+
+		<div class="card card-body rounded shadow wow fadeInUp">
+			<form [formGroup]="toyFormGroup" (ngSubmit)="save()">
+				<p class="fs-4 m-0">Наименование</p>
+				<input type="text" formControlName="name" class="form-control" minlength="1" maxlength="255">
+				<p class="fs-4 m-0">Цена</p>
+				<input type="number" formControlName="price" class="form-control" min="0.01" step="0.01"
+					   max="1000000">
+				<p class="fs-4 m-0">Возрастная категория</p>
+				<input type="number" formControlName="age" class="form-control" min="0" step="1" max="21">
+				<p class="fs-4 m-0">Гарантия, м.</p>
+				<input type="number" formControlName="warranty" class="form-control" min="1" step="1" max="100">
+				<p class="fs-4 m-0">Фото</p>
+				<input type="file" (change)="changeFiles($event)" class="form-control" accept="image/*">
+				<p class="fs-4 m-0">Описание</p>
+				<textarea formControlName="description" class="form-control" minlength="1"
+						  maxlength="5000"></textarea>
+				<button *ngIf="checkSubmit()" type="submit" class="btn btn-primary w-100 wow fadeInUp mt-2">Добавить</button>
+			</form>
+		</div>
+
+	</div>
+</div>

@@ -1,0 +1,34 @@
+<div class="container-fluid p-0">
+	<nav class="navbar navbar-expand-lg navbar-light bg-transparent px-4 px-lg-5 py-3 py-lg-0">
+		<a href="index.html" class="navbar-brand p-0">
+			<h1 class="display-6 text-primary m-0">Kaleido</h1>
+		</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+			<span class="fa fa-bars"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarCollapse">
+			<div class="navbar-nav ms-auto mx-auto py-0">
+
+				<a appNavigate [navigateURL]="''" role="button" class="nav-item nav-link">Главная</a>
+				<a appNavigate [navigateURL]="'toys'" role="button" class="nav-item nav-link">Игрушки</a>
+				<a appNavigate [navigateURL]="'stores'" role="button" class="nav-item nav-link">Магазины</a>
+
+				<a *ngIf="role === 'USER' || role === 'MANAGER'" appNavigate [navigateURL]="'orderings'" role="button" class="nav-item nav-link">Заявки</a>
+
+				<a *ngIf="role === 'ADMIN'" appNavigate [navigateURL]="'users'" role="button" class="nav-item nav-link">Пользователи</a>
+				<a *ngIf="role === 'ADMIN'" appNavigate [navigateURL]="'stats'" role="button" class="nav-item nav-link">Аналитика</a>
+
+			</div>
+
+			<a *ngIf="role !== 'NOT'" (click)="logout()" role="button"
+			   class="btn btn-primary rounded-pill text-white py-2 px-4">Выход</a>
+			<a *ngIf="role === 'NOT'" appNavigate [navigateURL]="'login'" role="button"
+			   class="btn btn-light border border-primary rounded-pill text-primary py-2 px-4 me-4">Вход</a>
+			<a *ngIf="role === 'NOT'" appNavigate [navigateURL]="'reg'" role="button"
+			   class="btn btn-primary rounded-pill text-white py-2 px-4">Регистрация</a>
+
+		</div>
+	</nav>
+
+	<div style="margin-bottom: 120px"></div>
+</div>

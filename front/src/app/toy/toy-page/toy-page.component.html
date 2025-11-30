@@ -1,0 +1,51 @@
+<div class="container-fluid">
+	<div class="container text-center py-5" style="max-width: 900px;">
+		<h1 class="display-3 mb-4 wow fadeInUp" data-wow-delay="0.1s">{{ toy.name }}</h1>
+	</div>
+</div>
+
+<div class="container-fluid">
+	<div class="container">
+
+		<div class="row d-flex justify-content-center mb-5 wow fadeInUp">
+			<div class="col-auto"><a appNavigate [navigateURL]="'toys'" class="btn btn-secondary">Назад</a></div>
+			<div *ngIf="role === 'MANAGER'" class="col-auto">
+				<a appNavigate [navigateURL]="'toy_update'" [queryParams]="{id:toy.id}"
+				   class="btn btn-success">Обновить</a>
+			</div>
+			<div *ngIf="role === 'MANAGER'" class="col-auto">
+				<a (click)="delete()" class="btn btn-danger">Удалить</a>
+			</div>
+		</div>
+
+		<form [formGroup]="orderingFormGroup" (ngSubmit)="ordering()" class="row mb-5 wow fadeInUp">
+			<div class="col">
+				<input type="text" formControlName="address" class="form-control" minlength="1" maxlength="255"
+					   placeholder="Адрес">
+			</div>
+			<div class="col">
+				<input type="text" formControlName="contact" class="form-control" minlength="1" maxlength="255"
+					   placeholder="Контакты">
+			</div>
+			<div class="col-auto">
+				<input type="date" formControlName="date" class="form-control">
+			</div>
+			<div *ngIf="orderingFormGroup.valid" class="col-auto wow zoomIn">
+				<button type="submit" class="btn btn-primary">Оформить заявку</button>
+			</div>
+		</form>
+
+		<div class="row">
+			<div class="col-4 wow fadeInUp">
+				<img [src]="toy.img" alt="img" class="w-100 rounded shadow">
+			</div>
+			<div class="col wow fadeInUp">
+				<p class="fs-4 m-0">{{ 'Цена: ' + toy.price }}</p>
+				<p class="fs-4 m-0">{{ 'Возрастная категория: ' + toy.age + '+' }}</p>
+				<p class="fs-4 m-0">{{ 'Гарантия: ' + toy.warranty + ' м.' }}</p>
+				<p class="fs-5 m-0">{{ 'Описание: ' + toy.description }}</p>
+			</div>
+		</div>
+
+	</div>
+</div>

@@ -1,0 +1,29 @@
+<div class="container-fluid">
+	<div class="container text-center py-5" style="max-width: 900px;">
+		<h1 class="display-3 mb-4 wow fadeInUp" data-wow-delay="0.1s">Аналитика</h1>
+	</div>
+</div>
+
+<div class="container-fluid">
+	<div class="container">
+
+		<app-stats-ordering-statuses></app-stats-ordering-statuses>
+
+		<app-stats-orderings-done-reject></app-stats-orderings-done-reject>
+
+		<div class="row mb-3 text-center fs-4 wow fadeInUp">
+			<div class="col"><p>Наименование</p></div>
+			<div class="col"><p>Количество</p></div>
+			<div class="col"><p>Прибыль</p></div>
+		</div>
+
+		@for (t of toys; track t.id) {
+			<div class="row mb-2 fs-4 wow fadeInUp">
+				<div class="col"><p class="text-center">{{ t.name }}</p></div>
+				<div class="col"><p class="text-end">{{ t.doneCount }}</p></div>
+				<div class="col"><p class="text-end">{{ t.donePrice }}</p></div>
+			</div>
+		}
+
+	</div>
+</div>

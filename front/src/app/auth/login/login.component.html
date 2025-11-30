@@ -1,0 +1,27 @@
+<div class="container-fluid">
+	<div class="container text-center py-5" style="max-width: 900px;">
+		<h1 class="display-3 mb-4 wow fadeInUp" data-wow-delay="0.1s">Вход</h1>
+	</div>
+</div>
+
+<div class="container-fluid">
+	<div class="container">
+
+		<div class="d-flex justify-content-center wow fadeInUp">
+
+			<form (ngSubmit)="loginFormSubmit()" [formGroup]="loginForm" class="w-50">
+
+				<input class="form-control mb-2" formControlName="username" placeholder="Логин" type="text">
+				<input class="form-control mb-2" formControlName="password" placeholder="Пароль" type="password">
+				<button *ngIf="!loginForm.invalid" class="btn btn-primary w-100 wow fadeInUp" type="submit">
+					Вход
+				</button>
+
+			</form>
+
+		</div>
+
+
+	</div>
+</div>
+

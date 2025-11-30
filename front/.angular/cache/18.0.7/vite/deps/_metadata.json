@@ -1,0 +1,73 @@
+{
+  "hash": "b6a8ed79",
+  "configHash": "5a06fbca",
+  "lockfileHash": "d56fb8c0",
+  "browserHash": "d6f52b2d",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "dffc7098",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "e0c51a5b",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "153c67dc",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "5a5f8bee",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "68f5e134",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "5892b4f1",
+      "needsInterop": false
+    },
+    "ng-apexcharts": {
+      "src": "../../../../../node_modules/ng-apexcharts/fesm2022/ng-apexcharts.mjs",
+      "file": "ng-apexcharts.js",
+      "fileHash": "a18f086f",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "267b6908",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-RGWUCUTQ": {
+      "file": "chunk-RGWUCUTQ.js"
+    },
+    "chunk-CWW5N3WU": {
+      "file": "chunk-CWW5N3WU.js"
+    },
+    "chunk-C6I5K25E": {
+      "file": "chunk-C6I5K25E.js"
+    },
+    "chunk-SRTOZCOT": {
+      "file": "chunk-SRTOZCOT.js"
+    },
+    "chunk-2JJGLOJI": {
+      "file": "chunk-2JJGLOJI.js"
+    }
+  }
+}
